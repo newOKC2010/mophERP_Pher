@@ -17,7 +17,7 @@ COPY CHANGELOG.md ./
 # Install dependencies
 RUN npm config set fetch-timeout 600000 \
     && npm config set fetch-retries 5 \
-    && npm install --production --no-audit
+    && npm install --no-audit
 
 # Remove build dependencies to reduce image size (keep runtime deps)
 RUN apk del .build-deps
