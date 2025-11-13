@@ -11,13 +11,13 @@ RUN apk add --no-cache --virtual .build-deps \
     linux-headers
 
 # Copy package files for dependency installation
-COPY package.json package-lock.json ./
+COPY package.json ./
 COPY CHANGELOG.md ./
 
 # Install dependencies
 RUN npm config set fetch-timeout 600000 \
     && npm config set fetch-retries 5 \
-    && npm ci --no-audit
+    && npm install --production --no-audit
 
 # Remove build dependencies to reduce image size (keep runtime deps)
 RUN apk del .build-deps
